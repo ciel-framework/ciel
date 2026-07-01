@@ -43,15 +43,18 @@ public class Headers : IEnumerable<Header>
 
     public void Set(Header header)
     {
-        for (var i = 0; i < _items.Count; i++)
-            if (_items[i].Key == header.Key)
+        for (var i = 0; i < _items.Count; i++) {
+            if (string.Equals(_items[i].Key, header.Key, StringComparison.OrdinalIgnoreCase)) {
                 _items[i] = header;
+                return;
+            }
+        }
         Add(header);
     }
 
     public void Set(string key, string value)
     {
-        Add(new Header(key, value));
+        Set(new Header(key, value));
     }
 
     public string? First(string key)

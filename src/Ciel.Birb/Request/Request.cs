@@ -19,12 +19,15 @@ public class Request
 
     public Uri Url
     {
-        get
-        {
+        get {
+            if (_url != null) 
+                return _url;
+            
             var raw = RawPath;
             var host = Headers.First("Host") ?? "localhost";
             var uriStr = $"http://{host}{raw}";
-            return new Uri(uriStr, UriKind.Absolute);
+            _url = new Uri(uriStr, UriKind.Absolute);
+            return _url;
         }
     }
 
@@ -34,6 +37,8 @@ public class Request
 
     public RouteParams PathParams { get; set; } = new();
     public RouteParams HostParams { get; set; } = new();
+
+    private Uri? _url = null;
 
     private static Tuple<Method, string, Version> ParseStartLine(string str)
     {
@@ -50,9 +55,9 @@ public class Request
         return Tuple.Create(method, path, version);
     }
 
-    public static async Task<Request> ReadHeaderAsync(Stream stream)
+    public static async Task<Request> ReadHeaderAsync(Stream stream, CancellationToken ct = default)
     {
-        var startLine = (await stream.ReadLineAsync() ?? string.Empty).TrimEnd();
+        var startLine = (await stream.ReadLineAsync(ct) ?? string.Empty).TrimEnd();
         if (string.IsNullOrWhiteSpace(startLine))
             throw new InvalidOperationException("Empty request line");
 
@@ -62,7 +67,7 @@ public class Request
 
         while (true)
         {
-            var line = (await stream.ReadLineAsync() ?? string.Empty).Trim();
+            var line = (await stream.ReadLineAsync(ct) ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(line))
                 return new Request
                 {
@@ -75,5 +80,9 @@ public class Request
 
             headers.Add(Header.From(line));
         }
+    }
+
+    public async Task DrainAsync(CancellationToken ct = default) {
+        await Body.DrainAsync(ct);
     }
 }

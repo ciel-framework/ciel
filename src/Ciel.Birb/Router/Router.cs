@@ -5,7 +5,7 @@ public sealed class Router : IHandler
     private readonly List<(RoutePattern Pattern, IHandler Handler)> _routes = new();
 
     // Async::Task<> handleAsync(Rc<Request> req, Rc<Response::Writer> resp) override
-    public async Task HandleAsync(Request req, ResponseWriter resp)
+    public async Task HandleAsync(Request req, ResponseWriter resp, CancellationToken ct = default)
     {
         foreach (var (pattern, handler) in _routes)
         {
@@ -14,7 +14,7 @@ public sealed class Router : IHandler
             {
                 req.PathParams = matchResult.PathParams;
                 req.HostParams = matchResult.HostParams;
-                await handler.HandleAsync(req, resp);
+                await handler.HandleAsync(req, resp, ct);
                 return;
             }
         }
@@ -100,9 +100,9 @@ public sealed class Router : IHandler
             _func = func ?? throw new ArgumentNullException(nameof(func));
         }
 
-        public Task HandleAsync(Request req, ResponseWriter resp)
+        public Task HandleAsync(Request req, ResponseWriter resp, CancellationToken ct = default)
         {
-            return _func(req, resp);
+            return _func(req, resp, ct);
         }
     }
 }

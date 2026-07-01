@@ -15,20 +15,25 @@ public abstract class ResponseWriter
         return WriteAsync(Encoding.UTF8.GetBytes(text), ct);
     }
 
-    public async Task NotFoundAsync()
+    public async Task NotFoundAsync(CancellationToken ct = default)
     {
         Status = Status.NotFound;
-        await WriteAsync("Not Found");
+        await WriteAsync("Not Found", ct);
     }
 
     public async Task SendFileAsync(string path, CancellationToken ct = default)
     {
         try
         {
-            var buffer = await File.ReadAllBytesAsync(path, ct);
-            await WriteAsync(buffer, ct);
+            await using var fileStream = File.OpenRead(path);
+            await using var output = ToStream();
+            await fileStream.CopyToAsync(output, ct);
         }
-        catch (Exception e)
+        catch (FileNotFoundException)
+        {
+            await NotFoundAsync();
+        }
+        catch (IOException)
         {
             await NotFoundAsync();
         }

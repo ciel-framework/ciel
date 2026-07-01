@@ -4,7 +4,7 @@ namespace Ciel.Birb;
 
 public class Static(string root, bool listing = false, bool showHidden = false) : IHandler
 {
-    public async Task HandleAsync(Request req, ResponseWriter resp)
+    public async Task HandleAsync(Request req, ResponseWriter resp, CancellationToken ct = default)
     {
         req.PathParams.TryGetValue("path", out var pathParam);
 
@@ -19,27 +19,27 @@ public class Static(string root, bool listing = false, bool showHidden = false) 
         if (!fullpath.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase)
             && !string.Equals(fullpath, root, StringComparison.OrdinalIgnoreCase))
         {
-            await resp.NotFoundAsync();
+            await resp.NotFoundAsync(ct);
             return;
         }
 
         if (listing && Directory.Exists(fullpath))
         {
-            await IndexOfAsync(req, resp, fullpath);
+            await IndexOfAsync(req, resp, fullpath, ct);
             return;
         }
 
         var index = Path.Combine(root, fullpath, "index.html");
         if (File.Exists(index))
         {
-            await resp.SendFileAsync(index);
+            await resp.SendFileAsync(index, ct);
             return;
         }
 
-        await resp.SendFileAsync(Path.Combine(root, fullpath));
+        await resp.SendFileAsync(Path.Combine(root, fullpath), ct);
     }
 
-    private async Task IndexOfAsync(Request req, ResponseWriter resp, string fullpath)
+    private async Task IndexOfAsync(Request req, ResponseWriter resp, string fullpath, CancellationToken ct = default)
     {
         StringBuilder sb = new();
         sb.Append(
@@ -163,6 +163,6 @@ public class Static(string root, bool listing = false, bool showHidden = false) 
         sb.Append("<footer>Powered by <a href=\"https://github.com/ciel-framework/ciel\">Ciel</a> 🌌</footer>");
         sb.Append("</body></html>");
 
-        await resp.WriteAsync(sb.ToString());
+        await resp.WriteAsync(sb.ToString(), ct);
     }
 }

@@ -7,5 +7,5 @@ public interface IHandler
         return new HandlerFuncWrapper(handlerAsync);
     }
 
-    Task HandleAsync(Request req, ResponseWriter resp);
+    Task HandleAsync(Request req, ResponseWriter resp, CancellationToken ct = default);
 }

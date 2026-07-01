@@ -8,4 +8,5 @@ public class Configs
     public ushort Port { get; init; } = 8080;
 
     public ILogger? Logger { get; init; } = null;
+    public TimeSpan Grace { get; init; } = TimeSpan.FromSeconds(5);
 }

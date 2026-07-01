@@ -4,7 +4,7 @@ namespace Ciel.Birb;
 
 public static class StreamExtensions
 {
-    public static async Task<string?> ReadLineAsync(this Stream stream, CancellationToken ct = new())
+    public static async Task<string?> ReadLineAsync(this Stream stream, CancellationToken ct = default)
     {
         if (stream is null)
             throw new ArgumentNullException(nameof(stream));
