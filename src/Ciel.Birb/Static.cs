@@ -160,7 +160,7 @@ public class Static(string root, bool listing = false, bool showHidden = false) 
 
 
         sb.Append("</ul>");
-        sb.Append("<footer>Powered by <a href=\"https://github.com/ciel-framework/ciel\">Ciel</a> 🌌</footer>");
+        sb.Append("<footer>Powered by <a href=\"https://codeberg.org/ciel-org/ciel\">Ciel</a> 🌌</footer>");
         sb.Append("</body></html>");
 
         await resp.WriteAsync(sb.ToString());

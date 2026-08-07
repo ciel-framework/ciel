@@ -2,7 +2,7 @@
 <br/>
 <br/>
 <p align="center">
-<img src="https://ciel-framework.github.io/branding/logos/logo@8x.png" width="192" />
+<img src="https://ciel-org.codeberg.page/branding/ciel/logos/logo@8x.png" width="192" />
 </p>
 <h1 align="center">Ciel</h1>
 <p align="center">

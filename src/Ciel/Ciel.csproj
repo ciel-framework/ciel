@@ -13,12 +13,12 @@
         <Authors>Ciel Framework Authors</Authors>
         <Description>A ridiculously pleasant C# web framework.</Description>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <RepositoryUrl>https://github.com/ciel-framework/ciel</RepositoryUrl>
+        <RepositoryUrl>https://codeberg.org/ciel-org/ciel</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageReadmeFile>readme.md</PackageReadmeFile>
         <Copyright>Copyright (c) 2025, the Ciel Framework Authors</Copyright>
         <PackageTags>webframework,web,http</PackageTags>
-        <PackageProjectUrl>https://github.com/ciel-framework/ciel</PackageProjectUrl>
+        <PackageProjectUrl>https://codeberg.org/ciel-org/ciel</PackageProjectUrl>
     </PropertyGroup>
 
     <ItemGroup>
